@@ -20,15 +20,35 @@ class Mycomponent extends React.Component {
       age: Math.floor(Math.random() * 100 + 1),
     });
   };
+  // hàm nhận biết thay đổi
+  handleOnchange = (event) => {
+    this.setState({
+      name: event.target.value,
+    });
+  };
+  // handleOnsubmit
+  handleOnsubmit = (event) => {
+    event.preventDefault();
+    alert("me");
+  };
   // JSX
   render() {
     return (
       <div>
         My Name is {this.state.name} and i am from {this.state.age}
-        <button onClick={(event) => this.handleclick(event)}> Click me</button>
-        <button onMouseOver={(event) => this.handleOnmouseover(event)}>
-          Hover me
-        </button>
+        <form
+          onSubmit={(event) => {
+            this.handleOnsubmit(event);
+          }}
+        >
+          <input
+            type="text"
+            onChange={(event) => {
+              this.handleOnchange(event);
+            }}
+          />
+          <button> Submit </button>
+        </form>
       </div>
     );
   }

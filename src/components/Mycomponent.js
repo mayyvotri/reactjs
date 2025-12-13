@@ -1,54 +1,23 @@
 import React from "react";
+import Userinfor from "./Userinfor";
+import DisplayInfor from "./DisplayInfor";
 class Mycomponent extends React.Component {
-  // state
-  state = {
-    name: "Thục Đoan  ",
-    address: "Tam Ki ",
-    age: "26",
-  };
-  handleOnmouseover = (event) => {
-    console.log("tên tôi là", this.state.name);
-  };
-
-  handleclick = (event) => {
-    console.log("click me my button");
-    console.log("i'm", Math.floor(Math.random() * 100 + 1));
-    this.setState({
-      name: "Thiên Phú",
-    });
-    this.setState({
-      age: Math.floor(Math.random() * 100 + 1),
-    });
-  };
-  // hàm nhận biết thay đổi
-  handleOnchange = (event) => {
-    this.setState({
-      name: event.target.value,
-    });
-  };
-  // handleOnsubmit
-  handleOnsubmit = (event) => {
-    event.preventDefault();
-    alert("me");
-  };
   // JSX
+  state = {listUsers:
+    [
+      {name: "phu", age:18, address:"tam Ky"},
+      {name: "doan", age:20, address:"Da Nang"},
+      {name: "Van", age:18, address:"Que Son"}
+
+    ]
+  }
   render() {
     return (
       <div>
-        My Name is {this.state.name} and i am from {this.state.age}
-        <form
-          onSubmit={(event) => {
-            this.handleOnsubmit(event);
-          }}
-        >
-          <input
-            type="text"
-            onChange={(event) => {
-              this.handleOnchange(event);
-            }}
-          />
-          <button> Submit </button>
-        </form>
+        <Userinfor />
+        <hr/> 
+        <hr/> 
+        <DisplayInfor listUsers = {this.state.listUsers}></DisplayInfor>
       </div>
     );
   }

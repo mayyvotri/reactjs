@@ -21,15 +21,24 @@ class Userinfor extends React.Component {
   // handleOnsubmit
   handleOnsubmit = (event) => {
     event.preventDefault();
-    console.log(this.state);
+    // console.log(this.state);
   };
+  
+  
   render() {
+    // hàm add UserInfor
+   
     return (
       <div>
         My Name is {this.state.name} and i am from {this.state.age}
         <form
           onSubmit={(event) => {
             this.handleOnsubmit(event);
+            this.props.AddUserInfor({
+   address: Math.floor(Math.random() * 100) + 1 , 
+    name : this.state.name, 
+    age : this.state.age
+   })
           }}
         >
           <label>Nhập tên</label>
@@ -48,7 +57,7 @@ class Userinfor extends React.Component {
           />
           <button> Submit </button>
         </form>
-        I'm child
+     
       </div>
     );
   }

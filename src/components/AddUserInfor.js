@@ -1,5 +1,5 @@
 import React from "react";
-class DisplayInfor extends React.Component{
+class AddUserInfor extends React.Component{
   state =  {
     IsShowListUser : true
   }
@@ -8,6 +8,7 @@ class DisplayInfor extends React.Component{
             IsShowListUser : !this.state.IsShowListUser
         })
     }
+    
     render(){
     const { listUsers } = this.props ; 
     console.log(listUsers); 
@@ -38,4 +39,4 @@ class DisplayInfor extends React.Component{
 }
 
 }
-export default DisplayInfor
+export default AddUserInfor

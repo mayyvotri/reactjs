@@ -1,6 +1,6 @@
 import React from "react";
 import Userinfor from "./Userinfor";
-import DisplayInfor from "./DisplayInfor";
+import AddUserInfor from "./AddUserInfor";
 class Mycomponent extends React.Component {
   // JSX
   state = {listUsers:
@@ -11,13 +11,19 @@ class Mycomponent extends React.Component {
 
     ]
   }
+  AddUserInfor = (AddObj) => {
+    this.setState({
+      listUsers : [AddObj,...this.state.listUsers]
+    })
+ 
+  }
   render() {
     return (
       <div>
-        <Userinfor />
+        <Userinfor AddUserInfor = {this.AddUserInfor} />
         <hr/> 
         <hr/> 
-        <DisplayInfor listUsers = {this.state.listUsers}></DisplayInfor>
+        <AddUserInfor listUsers = {this.state.listUsers}></AddUserInfor>
       </div>
     );
   }
